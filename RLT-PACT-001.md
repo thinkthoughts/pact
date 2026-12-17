@@ -1,5 +1,5 @@
 # RLT-PACT-001 — Pre-meeting baseline
-Status: PENDING EXECUTION. Intake 2026-12-17; upstream qizwiz/pact at 4acb596c1c01ef8a19b8b44eb6d567282eb6be9e. RLT-RV comparison target: thinkthoughts/rlt-rv at 13a546f190411fe6af40b51342e4a4a8aa9c2c9d (default branch snapshot).
+Status: PARTIAL REPRODUCTION; see results below. Intake 2026-12-17; upstream qizwiz/pact at 4acb596c1c01ef8a19b8b44eb6d567282eb6be9e. RLT-RV comparison target: thinkthoughts/rlt-rv at 13a546f190411fe6af40b51342e4a4a8aa9c2c9d (default branch snapshot).
 ## Reproduction
 Use a disposable unprivileged workspace without API credentials. Review source before execution. Record OS, Python, dependency versions, exit codes, wall time and logs. From a fresh clone of upstream pinned to the SHA above:
 ```sh
@@ -18,3 +18,11 @@ This mirrors the Python CI lane; Go, TLC and lint are separate lanes, not implie
 ## Verdicts
 PASS = specified check completed with expected result; FAIL = completed with contrary result; UNSUPPORTED = capability unavailable; TIMEOUT = execution exceeded declared bound; BLOCKED = prerequisite missing. Pending checks are not results.
 No upstream submissions or collaboration scope before Jonathan's guidance.
+
+## Results — 2026-12-17
+Claude reported 849 passed, 66 skipped on Python 3.11 and 3.12. VPS terminal transcript (user supplied, Python 3.10 requested) reports 846 passed, 69 skipped, 232 warnings in 13.86 s, exit 0. Total 915 in each; exact skip reasons pending. 
+VPS checks: clone 0; CI environment 0; baseline 0; refactor install 0; declared grammar gate 0 (expected 2, DIFFERS); declared selftest 0; explicit grammar pin install 1 (expected 0, DIFFERS); subsequent selftest 0; Lean installation 0; invalid proof rejection 0; changed statement acceptance 0; sorry acceptance 0. No timeout reported. Subsequent selftest does not establish that failed pin installation succeeded. Dependency discrepancy unresolved pending pip freeze and stderr. Lean v4.37.1 requested by harness; raw version output not yet inspected.
+Claude reports additional axiom replacement acceptance and six expected outcomes with a stricter single-theorem oracle; these were not replayed on VPS. Custom rules were necessary; do not claim built-in rules automatically produce these rewrites. Ordinary elaboration does not establish statement identity or absence of sorry/axioms. 
+Registered RLT-RV pin reportedly contains no Python, so clean scan is vacuous. Supplementary scan of rlt-rv-005 is outside registered scope: Claude reports 49 findings, eight inaccurate as stated, and three reproduced crashes. Keep details private pending independent review.
+VPS archive reported SHA-256: e5aa6d6117fb6effc8e65e010467ad409193cbf5a212cf5e1391c3b623d7af06. Archive itself not yet received or hash-verified; transcript only. Go, TLC, lint and stricter oracle VPS replay not established.
+Status: partial reproduction, disagreements preserved. No upstream submission.
